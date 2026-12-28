@@ -3,7 +3,7 @@ message: "If you use this code, please cite it as below."
 type: software
 title: "Predicting Yelp Sentiment from Review Text: A Comparison of Four Deep Learning Models"
 authors:
-  - given-names: Shajedul
+  - given-names: Shajedul Hasan
     family-names: Arman
     affiliation: "Department of Computer Science, University of Central Florida"
   - given-names: John

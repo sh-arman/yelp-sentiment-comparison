@@ -1,6 +1,6 @@
 # Predicting Yelp Sentiment from Review Text
 
-**Shajedul Arman, John Casavant, Ethan Goedelman**
+**Shajedul Hasan Arman, John Casavant, Ethan Goedelman**
 Department of Computer Science, University of Central Florida
 
 Code for a comparison of four neural text classifiers on Yelp reviews: a multi-layer perceptron on TF-IDF features, a 1D CNN, a bidirectional LSTM and fine-tuned DistilBERT, next to a logistic regression baseline.
