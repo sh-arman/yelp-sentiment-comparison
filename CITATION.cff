@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: "Predicting Yelp Sentiment from Review Text: A Comparison of Four Deep Learning Models"
+authors:
+  - given-names: Shajedul
+    family-names: Arman
+    affiliation: "Department of Computer Science, University of Central Florida"
+  - given-names: John
+    family-names: Casavant
+    affiliation: "Department of Computer Science, University of Central Florida"
+  - given-names: Ethan
+    family-names: Goedelman
+    affiliation: "Department of Computer Science, University of Central Florida"
+repository-code: "https://github.com/sh-arman/yelp-sentiment-comparison"
+date-released: 2026-12-28
+version: 1.0.0

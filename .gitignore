@@ -1,0 +1,11 @@
+# Yelp terms forbid redistribution; results wait for Yelp review
+data/
+runs/
+results/
+*.npz
+*.pt
+
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
