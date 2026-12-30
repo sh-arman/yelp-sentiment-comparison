@@ -43,7 +43,7 @@ python -m pytest
 
 No Yelp data is included. Yelp's terms allow academic use and forbid redistribution, so please get the files yourself and read the terms first.
 
-1. Download `yelp_academic_dataset_review.json` from [Yelp](https://business.yelp.com/data/resources/open-dataset/) or the [April 2024 copy on Kaggle](https://www.kaggle.com/datasets/adamamer2001/yelp-complete-open-dataset-2024). The study used the April 2024 release.
+1. Download `yelp_academic_dataset_review.json` from the official [Yelp Open Dataset](https://business.yelp.com/data/resources/open-dataset/) page. The study used the April 2024 release.
 2. Build the two files:
 
 ```
