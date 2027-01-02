@@ -15,61 +15,61 @@ The project began as a group project in CAP5610 (Machine Learning), Fall 2026. T
 
 ## Repository
 
-| Path | Contents |
+| File | Contents |
 |---|---|
-| `notebooks/yelp_sentiment.ipynb` | The full study: data checks, all runs, test results, merging and class-mix analysis |
-| `yelp_sentiment/data.py` | Loading, the shared train/validation split, tokenizing |
-| `yelp_sentiment/models.py`, `transformer.py` | The four networks |
-| `yelp_sentiment/training.py` | Training loop, early stopping, grid search |
-| `yelp_sentiment/run.py` | Command line: tune, train and test one model |
-| `yelp_sentiment/metrics.py` | Metrics and the paired bootstrap |
-| `yelp_sentiment/confusion_analysis.py` | Intervals, merging and reweighting from confusion matrices alone |
-| `yelp_sentiment/reconstruct.py` | Recovers a confusion matrix from printed metrics |
-| `data_prep/build_datasets.py` | Builds the training and test files from the raw Yelp reviews |
-| `tests/` | Tests on synthetic reviews; no Yelp data or download needed |
-
-## Setup
-
-Python 3.10 or newer. A GPU is needed in practice for the CNN, LSTM and DistilBERT; the original runs used a 16 GB Tesla T4 on Google Colab.
-
-```
-git clone https://github.com/sh-arman/yelp-sentiment-comparison
-cd yelp-sentiment-comparison
-pip install -r requirements.txt
-python -m pytest
-```
+| `yelp_sentiment.ipynb` | The complete study in one notebook: data checks, the models, training, test results, merging and class-mix analysis |
+| `requirements.txt` | Python packages |
+| `CITATION.cff` | How to cite this work |
+| `data/` | The review files (not included, see below) |
+| `runs/`, `runs_quick/` | Made by the notebook when it runs (not included) |
 
 ## Data
 
 No Yelp data is included. Yelp's terms allow academic use and forbid redistribution, so please get the files yourself and read the terms first.
 
 1. Download `yelp_academic_dataset_review.json` from the official [Yelp Open Dataset](https://business.yelp.com/data/resources/open-dataset/) page. The study used the April 2024 release.
-2. Build the two files:
+2. Put it in a folder named `data` next to the notebook. Cell 3 then builds the two files that the study uses:
+   - `yelp_training_reviews_balanced-with-text.json`: the first 40,000 non-empty reviews of each star rating (200,000 in all)
+   - `yelp_test_reviews.json`: the last 20,000 reviews, which keep the natural rating mix
+
+If you already have these two files, put them in `data/` and the raw file is not needed.
+
+## Running the notebook
+
+Python 3.10 or newer.
 
 ```
-python data_prep/build_datasets.py yelp_academic_dataset_review.json --out-dir data
+git clone https://github.com/sh-arman/Yelp-sentiment-comparison
+cd Yelp-sentiment-comparison
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-The training file holds the first 40,000 non-empty reviews of each star rating (200,000 in all). The test file holds the last 20,000 reviews, which keep the natural rating mix. The script stops if the files overlap and reports how many test reviews share a user or business with the training file.
+On Windows, use `.venv\Scripts\activate` in the fourth line.
 
-## Running the study
+**VS Code:** open this folder, open `yelp_sentiment.ipynb`, choose the `.venv` kernel and press **Run All**. The first run downloads DistilBERT from Hugging Face (about 270 MB).
 
-**Notebook.** Open `notebooks/yelp_sentiment.ipynb` and run it from top to bottom. On Colab, choose a T4 runtime and put the two data files in `MyDrive/yelp_sentiment`. Finished runs are saved and skipped, so it can be restarted after a disconnect.
+**Google Colab:** upload this folder, with `data/`, to Google Drive as `MyDrive/yelp-sentiment-comparison`, open the notebook from there, choose a T4 GPU runtime and run all cells. The single-notebook version has not been tested on Colab yet.
 
-**Command line.** One model at a time:
+| Setting in Cell 2 | What it does |
+|---|---|
+| `quickTest = True` (default) | Reads 1,000 reviews per file and tries two settings per network, to check that everything works. Takes a few minutes. The scores are not results. |
+| `quickTest = False` | The full study: all ten runs. Use a GPU; the original runs took roughly 2.5 hours on a 16 GB Tesla T4. |
+| `modelNames` | The models to run. Keep `logreg`, which the others are compared with. |
+| `trainSeed` | Changes the training seed and leaves the data split alone, which is the way to measure seed variation. |
 
-```
-python -m yelp_sentiment.run --model mlp --task 3class --data-dir data --out-dir runs
-```
+Finished runs are saved and skipped, so the notebook can be stopped and started again.
 
-`--model` is `logreg`, `mlp`, `cnn`, `lstm` or `distilbert`; `--task` is `5class` or `3class`. Add `--limit 3000` for a dry run. `--seed` changes the training seed and leaves the data split alone, which is the way to measure seed variation. Each run writes a JSON file with settings, search table, history and metrics, and an `.npz` file with the predicted probabilities.
+Do not publish a copy of the notebook with its results before Yelp has reviewed them.
 
 ## Reproducibility
 
 - All models share one 80/20 split, stratified by star, with seed 63.
-- The code here is a cleaned-up version of the six course notebooks. On synthetic data it gives the same losses and scores as those notebooks to five decimals for the settings that did not change.
+- The code is a cleaned-up version of the six course notebooks. On synthetic data, an earlier version of it gave the same losses and scores as those notebooks to five decimals for the settings that did not change. The single notebook gives exactly the same predictions as that version for all ten runs, tested on 500 real reviews per file (with a small stand-in for DistilBERT).
 - One setting did change. The original three-class LSTM notebook stratified its split by sentiment class, so its validation reviews differed from the other models'. Here every model uses the same split. The three-class search subsets of the LSTM and DistilBERT are likewise stratified by star.
-- GPU kernels are not fully deterministic, so expect small differences between machines.
+- The full study has not been repeated on the real reviews since the code was reorganized.
+- GPU calculations are not fully deterministic, so expect small differences between machines.
 
 ## Citation
 
